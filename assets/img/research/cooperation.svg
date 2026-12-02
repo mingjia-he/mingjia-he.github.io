@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 400" font-family="Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#2a6fb0"/>
+    </marker>
+    <marker id="arrG" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#3a9a5b"/>
+    </marker>
+  </defs>
+  <rect width="840" height="400" fill="#ffffff"/>
+
+  <!-- Mechanism box -->
+  <rect x="300" y="22" width="240" height="64" rx="12" fill="#eaf2fb" stroke="#2a6fb0" stroke-width="2.5"/>
+  <text x="420" y="50" text-anchor="middle" font-size="22" font-weight="700" fill="#1d3f66">Mechanism</text>
+  <text x="420" y="74" text-anchor="middle" font-size="16" fill="#1d3f66">co-investment · payoff sharing</text>
+
+  <!-- Arrows mechanism -> regions (payoffs) -->
+  <path d="M340,88 C300,130 230,150 175,190" fill="none" stroke="#2a6fb0" stroke-width="2.5" marker-end="url(#arr)"/>
+  <path d="M420,88 L420,178" fill="none" stroke="#2a6fb0" stroke-width="2.5" marker-end="url(#arr)"/>
+  <path d="M500,88 C540,130 610,150 665,190" fill="none" stroke="#2a6fb0" stroke-width="2.5" marker-end="url(#arr)"/>
+
+  <!-- Bids up (dashed) -->
+  <path d="M150,195 C200,140 270,115 318,95" fill="none" stroke="#3a9a5b" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#arrG)"/>
+  <path d="M690,195 C640,140 570,115 522,95" fill="none" stroke="#3a9a5b" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#arrG)"/>
+
+  <!-- Shared rail line -->
+  <path d="M130,300 C260,250 330,320 420,290 C510,260 580,320 710,300" fill="none" stroke="#c84b31" stroke-width="9" stroke-linecap="round"/>
+  <path d="M130,300 C260,250 330,320 420,290 C510,260 580,320 710,300" fill="none" stroke="#ffffff" stroke-width="3" stroke-dasharray="14 12" stroke-linecap="round"/>
+
+  <!-- Regions -->
+  <g>
+    <circle cx="130" cy="250" r="56" fill="#fde7c7" stroke="#d99a3d" stroke-width="2.5"/>
+    <text x="130" y="246" text-anchor="middle" font-size="20" font-weight="700" fill="#6b4310">Region A</text>
+    <text x="130" y="270" text-anchor="middle" font-size="15" fill="#6b4310">own interest</text>
+  </g>
+  <g>
+    <circle cx="420" cy="240" r="56" fill="#d9eedd" stroke="#3a9a5b" stroke-width="2.5"/>
+    <text x="420" y="236" text-anchor="middle" font-size="20" font-weight="700" fill="#1f5232">Region B</text>
+    <text x="420" y="260" text-anchor="middle" font-size="15" fill="#1f5232">own interest</text>
+  </g>
+  <g>
+    <circle cx="710" cy="250" r="56" fill="#e6e0f5" stroke="#7a62b8" stroke-width="2.5"/>
+    <text x="710" y="246" text-anchor="middle" font-size="20" font-weight="700" fill="#3f2d73">Region C</text>
+    <text x="710" y="270" text-anchor="middle" font-size="15" fill="#3f2d73">own interest</text>
+  </g>
+
+  <!-- Legend -->
+  <g font-size="15" fill="#444">
+    <line x1="150" y1="366" x2="186" y2="366" stroke="#c84b31" stroke-width="7" stroke-linecap="round"/>
+    <text x="196" y="371">shared infrastructure</text>
+    <line x1="380" y1="366" x2="416" y2="366" stroke="#3a9a5b" stroke-width="2" stroke-dasharray="6 5"/>
+    <text x="426" y="371">private valuations</text>
+    <line x1="580" y1="366" x2="616" y2="366" stroke="#2a6fb0" stroke-width="2.5"/>
+    <text x="626" y="371">payoffs</text>
+  </g>
+</svg>
