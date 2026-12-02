@@ -22,6 +22,12 @@ strong {
   color: var(--global-text-color);
 }
 
+// The theme sets body text to weight 300, so the browser's "bolder" only reaches 400
+// and bold text looks the same as normal text. Force a real bold.
+strong, b {
+  font-weight: 700;
+}
+
 hr {
   border-top: 1px solid var(--global-divider-color);
 }
@@ -185,6 +191,18 @@ blockquote {
 
 .profile.float-left {
   margin-right: 1rem;
+}
+
+// Homepage: keep the whole intro in one column beside the photo instead of
+// wrapping under it, so all paragraphs and lists share one left edge.
+@media (min-width: 768px) {
+  .post article .intro-col {
+    overflow: hidden;
+  }
+}
+.post article .research-block {
+  clear: both;
+  padding-top: 0.5rem;
 }
 
 @media (min-width: 576px) {
@@ -1163,4 +1181,226 @@ html[data-theme='dark'] .student-now {
   p { margin-bottom: 0.3rem; }
   ul { margin-bottom: 0; }
   li { margin-bottom: 0.15rem; }
+}
+
+// Research overview cards (Publications page)
+.research-overview {
+  margin-bottom: 2.5rem;
+
+  .ro-heading { margin-bottom: 1.2rem; }
+
+  .ro-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+    gap: 1.25rem;
+  }
+
+  .ro-card {
+    display: flex;
+    flex-direction: column;
+    border: 1px solid var(--global-divider-color);
+    border-top: 3px solid var(--global-theme-color);
+    border-radius: 8px;
+    overflow: hidden;
+    background: var(--global-bg-color);
+  }
+
+  .ro-img {
+    width: 100%;
+    height: 220px;
+    object-fit: contain;
+    background: #fff;
+    padding: 0.25rem;
+    border-bottom: 1px solid var(--global-divider-color);
+  }
+
+  .ro-body {
+    padding: 1rem 1.1rem 1.1rem;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+
+    p { font-size: 0.95rem; line-height: 1.55; margin-bottom: 0.8rem; }
+  }
+
+  .ro-num {
+    font-size: 0.8rem;
+    letter-spacing: 0.08em;
+    color: var(--global-theme-color);
+    font-weight: 700;
+  }
+
+  .ro-title {
+    font-size: 1.2rem;
+    font-weight: 700;
+    margin: 0.15rem 0 0.6rem;
+  }
+
+  .ro-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+    margin-bottom: 0.7rem;
+
+    span {
+      font-size: 0.78rem;
+      padding: 0.1rem 0.55rem;
+      border: 1px solid var(--global-divider-color);
+      border-radius: 999px;
+    }
+  }
+
+  .ro-links {
+    margin-top: auto;
+    font-size: 0.88rem;
+    color: var(--global-text-color-light);
+
+    a { margin-left: 0.5rem; }
+    a + a::before {
+      content: "·";
+      margin-right: 0.5rem;
+      color: var(--global-text-color-light);
+    }
+  }
+
+  .ro-vision {
+    margin-bottom: 1.25rem;
+    padding: 0.9rem 1.2rem;
+    border-left: 3px solid var(--global-theme-color);
+    background: rgba(127, 127, 127, 0.08);
+    border-radius: 0 6px 6px 0;
+
+    .ro-vision-label {
+      font-size: 0.8rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      font-weight: 700;
+      color: var(--global-theme-color);
+    }
+    p { margin: 0.2rem 0 0; font-size: 1.02rem; }
+  }
+}
+
+// Clickable theme links from the overview to the topic sections below
+html { scroll-behavior: smooth; }
+h2.pub-topic[id] { scroll-margin-top: 80px; }
+h2.pub-topic:target { animation: topic-flash 1.6s ease-out; }
+@keyframes topic-flash {
+  0%   { background: rgba(42, 118, 221, 0.18); }
+  100% { background: transparent; }
+}
+
+.research-overview {
+  .ro-themes, .ro-foundations {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.4rem;
+    margin-bottom: 0.75rem;
+
+    a {
+      font-size: 0.82rem;
+      padding: 0.15rem 0.65rem;
+      border: 1px solid var(--global-theme-color);
+      border-radius: 999px;
+      color: var(--global-theme-color);
+      text-decoration: none;
+      transition: background 0.15s, color 0.15s;
+      i { font-size: 0.7rem; margin-left: 0.2rem; }
+      &:hover { background: var(--global-theme-color); color: var(--global-bg-color); }
+    }
+  }
+
+  .ro-themes-label {
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    font-weight: 700;
+    color: var(--global-text-color-light);
+    margin-right: 0.2rem;
+  }
+
+  .ro-foundations {
+    margin-top: 1.1rem;
+    padding-top: 0.9rem;
+    border-top: 1px dashed var(--global-divider-color);
+    .ro-foundations-text { font-size: 0.9rem; margin-right: 0.3rem; }
+  }
+}
+
+// Photo variant of the overview card image: fill the frame edge to edge
+.research-overview .ro-img.ro-photo {
+  object-fit: cover;
+  padding: 0;
+  background: none;
+}
+
+// Three text-only overview cards in one row on desktop
+.research-overview .ro-grid.ro-grid-3 {
+  grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+  .ro-title { font-size: 1.08rem; line-height: 1.35; }
+  .ro-body { padding-top: 1.1rem; }
+}
+.research-overview .ro-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  a { white-space: nowrap; }
+  .ro-themes-label + a { margin-left: 0.2rem; }
+}
+.research-overview .ro-grid-3 {
+  .ro-themes-label { flex-basis: 100%; margin-bottom: 0.1rem; }
+  .ro-links {
+    column-gap: 0.9rem;
+    a { margin-left: 0 !important; }
+    a + a::before { content: none; }
+  }
+}
+
+// Project pages: compact two-column details table without the empty header row
+.post article table.details-table {
+  thead { display: none; }
+  margin-bottom: 0.8rem;
+  td { padding: 0.45rem 0.8rem; vertical-align: top; }
+  td:first-child { white-space: nowrap; width: 1%; }
+}
+// bootstrap-table rebuilds the header at runtime, so hide it forcefully
+table.details-table > thead { display: none !important; }
+.bootstrap-table:has(table.details-table) .fixed-table-header { display: none !important; }
+
+// Partner logos at the top of project pages
+.partner-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.8rem;
+  margin: 0.4rem 0 1.6rem;
+
+  .partner-label {
+    font-size: 0.78rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    font-weight: 700;
+    color: var(--global-text-color-light);
+    margin-right: 0.3rem;
+  }
+
+  a {
+    display: inline-flex;
+    align-items: center;
+    height: 56px;
+    padding: 0.5rem 0.9rem;
+    background: #fff;
+    border: 1px solid var(--global-divider-color);
+    border-radius: 8px;
+    transition: box-shadow 0.15s;
+    &:hover { box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18); }
+  }
+
+  img { height: 100%; width: auto; display: block; }
+}
+.partner-strip {
+  img.logo-sbb { height: 40px; }
+  img.logo-siemens { height: 24px; }
+  img.logo-amag { height: 28px; }
 }

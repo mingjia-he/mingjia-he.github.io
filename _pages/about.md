@@ -21,21 +21,16 @@ selected_papers: false # includes a list of papers marked as "selected={true}"
 social: true  # includes social icons at the bottom of the page
 ---
 
+<div class="intro-col" markdown="1">
+
 I am a doctoral candidate at the [Institute for Dynamic Systems and Control (IDSC)](https://idsc.ethz.ch/research-frazzoli.html), ETH Zürich, advised by Prof. [Emilio Frazzoli](https://idsc.ethz.ch/research-frazzoli/people/person-detail.MjI0MDM0.TGlzdC8yNjg5LDQ4ODg4MTE2Mw==.html) (ETH) and Prof. [Gioele Zardini](https://zardini.mit.edu/people/) (MIT).
 
-My research focuses on understanding and designing interactions in multi-agent systems, driven by the question: **How can we design interactions among autonomous decision-makers to enable cooperation?**
+My research is driven by the question: **How can we design interactions among autonomous decision-makers to achieve desirable collective outcomes?**
 
-Rather than optimizing a system centrally, I study how mechanisms, incentives, and learning algorithms can help individual agents reach desirable collective outcomes while preserving their autonomy. My work draws on game theory, mechanism design, optimization, control, and learning.
-
-I pursue this question in two directions, with mobility and infrastructure systems as the main testbed:
-
-1. **Strategic interactions and cooperation.** Designing incentives and coordination mechanisms for cross-border railway investment, competing mobility operators, and robotaxi integration in urban policy.
-2. **Learning and decision-making in multi-agent systems.** Developing model-free optimization and learning algorithms, and methods to evaluate safety-critical interactions among autonomous vehicles.
-
-My long-term goal is to establish mathematical and computational foundations for large-scale socio-technical systems that are efficient, fair, adaptive, and trustworthy.
+Many large-scale systems, such as transport networks, energy grids, and digital platforms, depend on many decision-makers who pursue their own goals and cannot be controlled centrally. I study how collective behavior emerges from their individual decisions and how it can be guided through rules, incentives, and feedback, combining game theory, mechanism design, optimization, control, and learning.
 
 **Short bio**  
-🎓 Ph.D. ETH Zürich (expected Aug. 2027)  
+🎓 Ph.D. ETH Zürich (expected 2027)  
 🎓 M.Sc. Delft University of Technology, 2023, *cum laude*  
 🎓 B.Sc. Southeast University, 2020
 
@@ -54,3 +49,5 @@ My long-term goal is to establish mathematical and computational foundations for
 
 **In the media**  
 📰 MIT News: [“Sometimes, when competitors collaborate, everybody wins”](https://news.mit.edu/2025/sometimes-when-competitors-collaborate-everybody-wins-0227), 2025
+
+</div>
